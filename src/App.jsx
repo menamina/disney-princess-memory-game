@@ -6,8 +6,12 @@ import RenderTop from "./components/renderTop";
 function App() {
   const [ready, setReady] = useState(false);
 
-  if (ready) {
-    return <RenderTop />;
+  if (!ready) {
+    return (
+      <div class="introParent">
+        <RenderTop playGame={setReady} />
+      </div>
+    );
   }
 
   // else return the game
