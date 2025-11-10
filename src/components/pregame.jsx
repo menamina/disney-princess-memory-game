@@ -1,4 +1,4 @@
-export default function PreGame(playGame) {
+export default function PreGame({ playGame }) {
   return (
     <div>
       <div className="blurb">

@@ -9,6 +9,7 @@ function App() {
   const [ready, setReady] = useState(false);
   const [princesses, setPrincesses] = useState([]);
   const [counter, setCounter] = useState({ regularCount: 0, bestCount: 0 });
+  const [alreadyClicked, setClicked] = useState([]);
 
   const princessNames = [
     "Ariel",
