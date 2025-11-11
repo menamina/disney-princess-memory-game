@@ -47,6 +47,17 @@ function App() {
   }, []);
   // ^ that box means to run this once only when this component mounts
 
+  function randomize(list) {
+    const copyOfList = [...list];
+    for (let x = 0; x < list.length - 1; x++) {
+      const randomIndex = Math.floor(Math.random() * copyOfList.length);
+      const tempVal = copyOfList[x];
+      copyOfList[x] = copyOfList[randomIndex];
+      copyOfList[randomIndex] = tempVal;
+    }
+    return copyOfList;
+  }
+
   function handleClick(princessName) {
     if (!alreadyClicked.includes(princessName)) {
       setClicked((prev) => [...prev, princessName]);
@@ -63,6 +74,8 @@ function App() {
             : prev.bestCounter,
       }));
     }
+
+    setPrincesses((previousList) => randomize(previousList));
   }
 
   if (!ready) {
