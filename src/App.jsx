@@ -11,7 +11,23 @@ function App() {
   const [counter, setCounter] = useState({ regularCounter: 0, bestCounter: 0 });
   const [alreadyClicked, setClicked] = useState([]);
 
-  const ponyNames = ["Ariel", "Fiona"];
+  const ponyNames = [
+    "Applejack",
+    "Rainbow Dash",
+    "Fluttershy",
+    "Rarity",
+    "Twilight Sparkle",
+    "Pinkie Pie",
+    "Princess Celestia",
+    "Princess Luna",
+    "Princess Cadance",
+    "Flurry Heart",
+    "Aunt Orange",
+    "Sweetie Belle",
+    "Big McIntosh",
+    "Uncle Orange",
+    "Braeburn",
+  ];
 
   useEffect(() => {
     async function getponies() {
@@ -19,12 +35,10 @@ function App() {
         const response = await fetch("https://ponyapi.net/v1/character/all");
         const data = await response.json();
 
-        console.log(data.data.map((item) => item.name));
-
         const filteredList = data.data.filter((item) =>
           ponyNames.includes(item.name)
         );
-        setponies((prev) => [...prev, filteredList]);
+        setPonies(filteredList);
       } catch (err) {
         alert(err);
       }

@@ -9,7 +9,7 @@ export default function RenderGame({ ponyData, divClick }) {
             onClick={() => divClick(pony.name)}
           >
             <img
-              src={pony.imageUrl}
+              src={pony.image[0]}
               className={pony.name}
               alt={pony.name}
             ></img>
