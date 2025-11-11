@@ -26,7 +26,7 @@ function App() {
     "Sweetie Belle",
     "Big McIntosh",
     "Uncle Orange",
-    "Braeburn",
+    "Spike",
   ];
 
   useEffect(() => {
@@ -68,11 +68,13 @@ function App() {
     } else {
       setCounter((prev) => ({
         regularCounter: 0,
-        bestCount:
+        bestCounter:
           prev.regularCounter > prev.bestCounter
             ? prev.regularCounter
             : prev.bestCounter,
       }));
+
+      setClicked([]);
     }
 
     setPonies((previousList) => randomize(previousList));
