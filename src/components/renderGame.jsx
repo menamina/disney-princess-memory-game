@@ -13,9 +13,7 @@ export default function RenderGame({ princessData, divClick }) {
               className={princess.name}
               alt={princess.name}
             ></img>
-            <p>
-              {princess.name} from {princess.films[0]}
-            </p>
+            <p>{princess.name}</p>
           </div>
         );
       })}
@@ -25,3 +23,4 @@ export default function RenderGame({ princessData, divClick }) {
 
 // in princesses we have an array of objects
 // has princess names, imgURLS, ID's, maybe movie title?
+//  to randomize it ..

@@ -35,10 +35,12 @@ function App() {
         const response = await fetch("https://api.disneyapi.dev/character");
         const data = await response.json();
 
+        console.log(data.data.map((item) => item.name));
+
         const filteredList = data.data.filter((item) =>
           princessNames.includes(item.name)
         );
-        setPrincesses(filteredList);
+        setPrincesses((prev) => [...prev, filteredList]);
       } catch (err) {
         alert(err);
       }
@@ -49,8 +51,8 @@ function App() {
 
   function randomize(list) {
     const copyOfList = [...list];
-    for (let x = 0; x < list.length - 1; x++) {
-      const randomIndex = Math.floor(Math.random() * copyOfList.length);
+    for (let x = 0; x < copyOfList.length - 1; x++) {
+      const randomIndex = Math.floor(Math.random() * (copyOfList.length - 1));
       const tempVal = copyOfList[x];
       copyOfList[x] = copyOfList[randomIndex];
       copyOfList[randomIndex] = tempVal;
@@ -67,7 +69,7 @@ function App() {
       }));
     } else {
       setCounter((prev) => ({
-        regularCount: 0,
+        regularCounter: 0,
         bestCount:
           prev.regularCounter > prev.bestCounter
             ? prev.regularCounter
