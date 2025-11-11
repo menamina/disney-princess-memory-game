@@ -7,45 +7,29 @@ import RenderGame from "./components/renderGame";
 
 function App() {
   const [ready, setReady] = useState(false);
-  const [princesses, setPrincesses] = useState([]);
+  const [ponies, setPonies] = useState([]);
   const [counter, setCounter] = useState({ regularCounter: 0, bestCounter: 0 });
   const [alreadyClicked, setClicked] = useState([]);
 
-  const princessNames = [
-    "Ariel",
-    "Belle",
-    "Cinderella",
-    "Tiana",
-    "Aurora",
-    "Mulan",
-    "Jasmine",
-    "Snow White",
-    "Pocahontas",
-    "Rapunzel",
-    "Moana",
-    "Merida",
-    "Elsa",
-    "Elena",
-    "Raya",
-  ];
+  const ponyNames = ["Ariel", "Fiona"];
 
   useEffect(() => {
-    async function getPrincesses() {
+    async function getponies() {
       try {
-        const response = await fetch("https://api.disneyapi.dev/character");
+        const response = await fetch("https://ponyapi.net/v1/character/all");
         const data = await response.json();
 
         console.log(data.data.map((item) => item.name));
 
         const filteredList = data.data.filter((item) =>
-          princessNames.includes(item.name)
+          ponyNames.includes(item.name)
         );
-        setPrincesses((prev) => [...prev, filteredList]);
+        setponies((prev) => [...prev, filteredList]);
       } catch (err) {
         alert(err);
       }
     }
-    getPrincesses();
+    getponies();
   }, []);
   // ^ that box means to run this once only when this component mounts
 
@@ -60,9 +44,9 @@ function App() {
     return copyOfList;
   }
 
-  function handleClick(princessName) {
-    if (!alreadyClicked.includes(princessName)) {
-      setClicked((prev) => [...prev, princessName]);
+  function handleClick(ponyName) {
+    if (!alreadyClicked.includes(ponyName)) {
+      setClicked((prev) => [...prev, ponyName]);
       setCounter((prev) => ({
         ...prev,
         regularCounter: prev.regularCounter + 1,
@@ -77,7 +61,7 @@ function App() {
       }));
     }
 
-    setPrincesses((previousList) => randomize(previousList));
+    setPonies((previousList) => randomize(previousList));
   }
 
   if (!ready) {
@@ -91,7 +75,7 @@ function App() {
   return (
     <div className="gameParent">
       <ScoreBoard counterData={counter} />
-      <RenderGame princessData={princesses} divClick={handleClick} />
+      <RenderGame ponyData={ponies} divClick={handleClick} />
     </div>
   );
 }

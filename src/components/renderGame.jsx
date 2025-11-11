@@ -1,19 +1,19 @@
-export default function RenderGame({ princessData, divClick }) {
+export default function RenderGame({ ponyData, divClick }) {
   return (
     <div className="mainGrid">
-      {princessData.map((princess) => {
+      {ponyData.map((pony) => {
         return (
           <div
-            className={princess.name}
-            key={princess.name}
-            onClick={() => divClick(princess.name)}
+            className={pony.name}
+            key={pony.name}
+            onClick={() => divClick(pony.name)}
           >
             <img
-              src={princess.imageUrl}
-              className={princess.name}
-              alt={princess.name}
+              src={pony.imageUrl}
+              className={pony.name}
+              alt={pony.name}
             ></img>
-            <p>{princess.name}</p>
+            <p>{pony.name}</p>
           </div>
         );
       })}
