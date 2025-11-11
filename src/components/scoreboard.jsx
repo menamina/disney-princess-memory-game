@@ -9,4 +9,13 @@
 // compare it to the best score - if higher than best score that becomes best score
 // ^ create a function there
 
-export default function ScoreBoard({ counterData }) {}
+export default function ScoreBoard({ counterData }) {
+  return (
+    <div>
+      <div>
+        Score: {counterData.regularCounter}
+        Best Score: {counterData.bestCounter}
+      </div>
+    </div>
+  );
+}

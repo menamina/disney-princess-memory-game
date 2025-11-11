@@ -58,7 +58,7 @@ function App() {
       setCounter((prev) => ({
         regularCount: 0,
         bestCount:
-          prev.regularCount > prev.bestCounter
+          prev.regularCounter > prev.bestCounter
             ? prev.regularCounter
             : prev.bestCounter,
       }));
