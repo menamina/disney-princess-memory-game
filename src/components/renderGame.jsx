@@ -1,17 +1,4 @@
-import ScoreBoard from "./scoreboard";
-
-export default function RenderGame({ princessData, counter, counterUpdater, alreadyClicked, setClicked}) {
-  function handleThisClick(princessName) {
-    if (!alreadyClicked.includes((princessName))){
-        setClicked(prev => [...prev, princessName]);
-        counterUpdater(prev => {...prev, regularCount: prev.regularCount + 1});
-    } else {
-        let bestCount = counter.regularCount;
-
-    }
-
-  }
-
+export default function RenderGame({ princessData, divClick }) {
   return (
     <div className="mainGrid">
       {princessData.map((princess) => {
@@ -19,7 +6,7 @@ export default function RenderGame({ princessData, counter, counterUpdater, alre
           <div
             className={princess.name}
             key={princess.name}
-            onClick={() => handleThisClick(princess.name)}
+            onClick={() => divClick(princess.name)}
           >
             <img
               src={princess.imageUrl}

@@ -9,14 +9,4 @@
 // compare it to the best score - if higher than best score that becomes best score
 // ^ create a function there
 
-export default function ScoreBoard({princessName, counterData, updateData}){
-        let alreadyClicked = [];
-        if (!princessName in alreadyClicked){
-            alreadyClicked.push(princessName);
-            counterUpdater((prev) => {...prev, regularCount: prev.regularCount + 1});
-        } else {
-            let bestCount = counter.regularCount;
-            
-        }
-
-    }
+export default function ScoreBoard({ counterData }) {}

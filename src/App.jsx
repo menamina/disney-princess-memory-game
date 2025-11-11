@@ -8,7 +8,7 @@ import RenderGame from "./components/renderGame";
 function App() {
   const [ready, setReady] = useState(false);
   const [princesses, setPrincesses] = useState([]);
-  const [counter, setCounter] = useState({ regularCount: 0, bestCount: 0 });
+  const [counter, setCounter] = useState({ regularCounter: 0, bestCounter: 0 });
   const [alreadyClicked, setClicked] = useState([]);
 
   const princessNames = [
@@ -47,6 +47,24 @@ function App() {
   }, []);
   // ^ that box means to run this once only when this component mounts
 
+  function handleClick(princessName) {
+    if (!alreadyClicked.includes(princessName)) {
+      setClicked((prev) => [...prev, princessName]);
+      setCounter((prev) => ({
+        ...prev,
+        regularCounter: prev.regularCounter + 1,
+      }));
+    } else {
+      setCounter((prev) => ({
+        regularCount: 0,
+        bestCount:
+          prev.regularCount > prev.bestCounter
+            ? prev.regularCounter
+            : prev.bestCounter,
+      }));
+    }
+  }
+
   if (!ready) {
     return (
       <div className="introParent">
@@ -58,15 +76,9 @@ function App() {
   return (
     <div className="gameParent">
       <ScoreBoard counterData={counter} />
-      <RenderGame
-        princessData={princesses}
-        counter={counter}
-        counterUpdater={setCounter}
-      />
+      <RenderGame princessData={princesses} divClick={handleClick} />
     </div>
   );
-
-  // else return the game
 }
 
 export default App;
