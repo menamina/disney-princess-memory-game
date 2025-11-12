@@ -12,6 +12,7 @@ function App() {
   const [alreadyClicked, setClicked] = useState([]);
 
   const ponyNames = [
+    "Braeburn",
     "Applejack",
     "Rainbow Dash",
     "Fluttershy",
@@ -21,12 +22,11 @@ function App() {
     "Princess Celestia",
     "Princess Luna",
     "Princess Cadance",
-    "Flurry Heart",
+    "Maud Pie",
     "Aunt Orange",
     "Sweetie Belle",
     "Big McIntosh",
     "Uncle Orange",
-    "Spike",
   ];
 
   useEffect(() => {

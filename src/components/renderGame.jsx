@@ -4,7 +4,7 @@ export default function RenderGame({ ponyData, divClick }) {
       {ponyData.map((pony) => {
         return (
           <div
-            className={pony.name}
+            className="pony"
             key={pony.name}
             onClick={() => divClick(pony.name)}
           >
@@ -13,7 +13,7 @@ export default function RenderGame({ ponyData, divClick }) {
               className={pony.name}
               alt={pony.name}
             ></img>
-            <p>{pony.name}</p>
+            <p class="ponyName">{pony.name}</p>
           </div>
         );
       })}

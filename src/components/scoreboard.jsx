@@ -9,12 +9,15 @@
 // compare it to the best score - if higher than best score that becomes best score
 // ^ create a function there
 
+import Logo from "./mlpsmalllogo.png";
+
 export default function ScoreBoard({ counterData }) {
   return (
-    <div>
-      <div>
-        Score: {counterData.regularCounter}
-        Best Score: {counterData.bestCounter}
+    <div class="scoreDiv">
+      <img src={Logo} className="scoreLogo"></img>
+      <div class="score">
+        <p>Score: {counterData.regularCounter}</p>
+        <p>Best Score: {counterData.bestCounter}</p>
       </div>
     </div>
   );
