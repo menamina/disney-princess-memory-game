@@ -14,7 +14,11 @@ import Logo from "./mlpsmalllogo.png";
 export default function ScoreBoard({ counterData }) {
   return (
     <div class="scoreDiv">
-      <img src={Logo} className="scoreLogo"></img>
+      <img
+        src={Logo}
+        className="scoreLogo"
+        alt="my little pony rainbow logo"
+      ></img>
       <div class="score">
         <p>Score: {counterData.regularCounter}</p>
         <p>Best Score: {counterData.bestCounter}</p>

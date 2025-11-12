@@ -8,6 +8,8 @@
   padding: 0;
 }
 /* FLEX + GRID */
+.introParent,
+.introContainer,
 .gameParent,
 .scoreDiv,
 .score,
@@ -15,6 +17,7 @@
   display: flex;
 }
 
+.introContainer,
 .gameParent,
 .scoreDiv,
 .pony {
@@ -35,18 +38,57 @@
   grid-auto-rows: 250px;
 }
 
+.introParent,
+.introContainer,
 .mainGrid,
-.scoreDiv {
+.scoreDiv,
+.pony {
   justify-content: center;
   align-items: center;
 }
 
-/* ,,, */
+/* pre-game screen */
+.introParent {
+  height: 100vh;
+  width: 100vw;
+}
+
+.introContainer {
+  width: 100%;
+  gap: 15px;
+}
+
+.mainMLP {
+  width: 600px;
+  object-fit: contain;
+}
+
+.blurb > * {
+  align-self: center;
+  justify-self: center;
+}
+
+.btn {
+  font-style: italic;
+  width: 100px;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgb(254, 202, 106);
+}
+
+/* game */
 
 img {
-  height: 200px;
-  width: 250px;
+  height: 80%;
+  width: 90%;
   object-fit: contain;
+  border-radius: 15px;
+}
+
+.gameParent {
+  padding: 20px;
+  gap: 10px;
 }
 
 .scoreLogo {
@@ -54,14 +96,9 @@ img {
   height: auto;
 }
 
-/* grids */
-
-.gameParent {
-  padding: 20px;
-  gap: 10px;
-}
-
 .score {
+  font-size: 1.5rem;
+  font-style: italic;
   gap: 20px;
 }
 
@@ -71,11 +108,11 @@ img {
 
 .pony {
   height: 100%;
-  justify-content: center;
-  align-items: center;
+  width: 100%;
   border-radius: 15px;
   background-color: rgb(252, 247, 190);
   gap: 10px;
+  padding: 5px;
 }
 
 .ponyName {

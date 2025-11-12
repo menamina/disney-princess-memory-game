@@ -1,6 +1,9 @@
+import MLP from "./mainmlp.png";
+
 export default function PreGame({ playGame }) {
   return (
-    <div>
+    <div className="introContainer">
+      <img src={MLP} className="mainMLP" alt="My little pony logo"></img>
       <div className="blurb">
         <h1>Memory..</h1>
         <h2>My Little Pony Edition!</h2>
@@ -9,7 +12,9 @@ export default function PreGame({ playGame }) {
         <h3>see if you can beat your high score</h3>
       </div>
 
-      <button onClick={() => playGame(true)}>ready?</button>
+      <button onClick={() => playGame(true)} className="btn">
+        Begin!
+      </button>
     </div>
   );
 }
