@@ -1,16 +1,15 @@
-# React + Vite
+# My Little Pony Memory Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Functionality
 
-Currently, two official plugins are available:
+- Player must remember each pony they clicked on because after each choice, the game board shuffles the cards! Every time you click the same pony twice your score resets back to zero. Can you beat your high score?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Built with
 
-## React Compiler
+- Node.js
+- Express
+- React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## My experience with the project
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- I wanted this project to meet the requirements stated in the Odin Project with simplisity and whimsy. My main focus on this application was to deepen my understanding of JS logic and React's framework which is why it is simple yet gets the job done.
